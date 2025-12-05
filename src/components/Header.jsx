@@ -113,17 +113,10 @@ export default function Header() {
                 Teachers
               </Link>
             </li>
+           
             <li>
               <Link
-                href="/admin/blog"
-                className="cursor-pointer hover:text-[#b91c1c] duration-300 transition-colors"
-              >
-                Admin Panel
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/admin/posts"
+                href="/posts"
                 className="cursor-pointer hover:text-[#b91c1c] duration-300 transition-colors"
               >
                 Posts
@@ -204,18 +197,10 @@ export default function Header() {
                 <FaChalkboardTeacher /> Teachers
               </Link>
             </li>
+            
             <li>
               <Link
-                href="/admin/blog"
-                onClick={() => setMenuOpen(false)}
-                className="cursor-pointer hover:text-[#b91c1c] duration-300 transition-colors flex items-center gap-2"
-              >
-                <FaNewspaper /> Admin Panel
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/admin/posts"
+                href="/posts"
                 onClick={() => setMenuOpen(false)}
                 className="cursor-pointer hover:text-[#b91c1c] duration-300 transition-colors flex items-center gap-2"
               >

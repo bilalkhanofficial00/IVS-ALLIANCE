@@ -1,30 +1,27 @@
 "use client";
+
 import React, { useEffect, useState } from 'react';
-import { useRouter, useParams } from 'next/navigation';
-import { useBlogStore } from '../../../../services/blogService';
+import { useRouter, useParams } from 'next/navigation';  // Import useParams
+import { useBlogStore } from '../../../services/blogService';
 
 export default function PostDetail() {
     const router = useRouter();
-    const params = useParams(); // More reliable way to get params
+    const params = useParams();  // Get params using useParams()
     const { getPost } = useBlogStore();
+    const [post, setPost] = useState(null);
 
-    // Directly access ID from params
-    const [postId, setPostId] = useState(() => {
-        try {
-            return parseInt(params.id);
-        } catch {
-            return null;
-        }
-    });
-
-    // Simplified effect for ID handling
     useEffect(() => {
-        if (!postId && params.id) {
-            setPostId(parseInt(params.id));
+        // Ensure params are available before accessing
+        if (params?.id) {
+            try {
+                const postId = parseInt(params.id);  // Convert to integer
+                const fetchedPost = getPost(postId);
+                setPost(fetchedPost);
+            } catch (error) {
+                console.error("Error fetching post:", error);
+            }
         }
-    }, [params.id, postId]);
-
-    const post = postId ? getPost(postId) : null;
+    }, [params, getPost]);
 
     if (!post) {
         return (
@@ -43,14 +40,6 @@ export default function PostDetail() {
         );
     }
 
-    // Memoized content formatting
-    const formattedContent = React.useMemo(() => 
-        post.content.split('\n\n').map((paragraph, index) => (
-            <p key={index} className="mb-4">{paragraph}</p>
-        )),
-        [post.content]
-    );
-
     return (
         <div className="bg-gray-100 min-h-screen p-6">
             <header className="bg-white rounded-lg shadow-md p-4 mb-6 flex justify-between items-center">
@@ -64,29 +53,27 @@ export default function PostDetail() {
                 <section className="mb-6">
                     <div className="flex justify-between items-start gap-4">
                         <h2 className="text-3xl font-bold text-blue-900 mb-3">{post.title}</h2>
-                        <span className={`badge ${post.status === "Published" ? 
-                            "bg-green-100 text-green-800" : "bg-yellow-100 text-yellow-800"}`}>
+                        <span className={`badge ${post.status === "Published" ? "bg-green-100 text-green-800" : "bg-yellow-100 text-yellow-800"}`}>
                             {post.status}
                         </span>
                     </div>
-                    
+
                     <div className="flex flex-wrap items-center gap-4 text-sm text-gray-600 mb-6">
                         <time>{post.date}</time>
                         <span>By {post.author}</span>
-                        <span>{post.readTime} read</span>
-                        <span className="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full">
-                            {post.category}
-                        </span>
+                        <span className="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full">{post.category}</span>
                     </div>
                 </section>
 
                 <article className="prose max-w-none text-gray-800">
-                    {formattedContent}
+                    {post.content.split('\n\n').map((paragraph, index) => (
+                        <p key={index} className="mb-4">{paragraph}</p>
+                    ))}
                 </article>
 
                 <footer className="mt-8 pt-6 border-t border-gray-200">
                     <button
-                        onClick={() => router.push('/admin/posts')}
+                        onClick={() => router.push('/posts')}
                         className="text-blue-600 hover:text-blue-800 flex items-center gap-2 transition-colors"
                     >
                         <span>←</span>

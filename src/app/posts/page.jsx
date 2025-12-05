@@ -1,10 +1,8 @@
-// app/admin/posts/page.js
 "use client";
-
 
 import React from 'react';
 import { useRouter } from 'next/navigation';
-import { useBlogStore } from '../../../services/blogService';
+import { useBlogStore } from '../../services/blogService';
 
 export default function Posts() {
     const router = useRouter();
@@ -13,10 +11,9 @@ export default function Posts() {
     // Filter to only show published posts
     const publishedPosts = posts.filter(post => post.status === "Published");
 
-
-
     const viewPost = (postId) => {
-        router.push(`/admin/posts/${postId}`);
+        // Make sure this path matches your folder structure
+        router.push(`/posts/${postId}`);
     };
 
     return (
@@ -27,7 +24,6 @@ export default function Posts() {
                     <div className="text-2xl font-bold text-red-600">IVS Alliance</div>
                     <div className="text-gray-600">Posts Page</div>
                 </div>
-
             </header>
 
             {/* Main Content */}
@@ -56,7 +52,6 @@ export default function Posts() {
                                 <div className="flex items-center text-sm text-gray-600 mb-3 space-x-4">
                                     <div>{post.date}</div>
                                     <div>By {post.author}</div>
-                                    <div>{post.readTime} read</div>
                                     <span className="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full">
                                         {post.category}
                                     </span>
